@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0f14" />
+  <title>SC-900 Learning</title>
+
+  <link rel="manifest" href="./manifest.json?v=1" />
+  <link rel="icon" href="./icons/icon-192.png?v=1" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png?v=1" />
+  <link rel="stylesheet" href="./styles.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">SC</div>
+      <div>
+        <div class="title">SC-900 Learning</div>
+        <div class="subtitle">Microsoft Security, Compliance & Identity Fundamentals</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button id="installBtn" class="btn ghost" hidden>Install</button>
+      <button id="resetBtn" class="btn ghost" title="Reset progress">Reset</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="row">
+        <h2>Exam overview</h2>
+        <span class="pill" id="progressPill">0% complete</span>
+      </div>
+
+      <div class="grid2">
+        <div class="box">
+          <h3>Skills measured</h3>
+          <ul class="clean">
+            <li><b>Describe concepts of security, compliance, and identity</b> (10–15%)</li>
+            <li><b>Describe capabilities of Microsoft Azure AD (Microsoft Entra)</b> (25–30%)</li>
+            <li><b>Describe capabilities of Microsoft Security solutions</b> (25–30%)</li>
+            <li><b>Describe capabilities of Microsoft compliance solutions</b> (25–30%)</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Audience profile</h3>
+          <p class="muted">
+            For learners who want fundamentals of security, compliance, and identity (SCI) across cloud-based
+            Microsoft services—business stakeholders, IT professionals, or students.
+          </p>
+
+          <h3>Requirements</h3>
+          <p class="muted">
+            Familiarity with Microsoft Azure and Microsoft 365 helps. Goal: understand how Microsoft SCI solutions
+            span across solution areas for end-to-end protection.
+          </p>
+
+          <div class="note">
+            <b>Study guide:</b> Add your link here (or a PDF) later:
+            <span class="mono">Study guide for Exam SC-900</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Find topics fast</h2>
+        <input id="searchInput" class="input" type="search" placeholder="Search topics (e.g., Zero Trust, MFA, Sentinel, DLP)..." />
+      </div>
+      <div id="searchResults" class="results"></div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Learning path</h2>
+        <div class="seg">
+          <button class="segbtn active" data-tab="modules">Modules</button>
+          <button class="segbtn" data-tab="flashcards">Flashcards</button>
+          <button class="segbtn" data-tab="quiz">Quiz</button>
+          <button class="segbtn" data-tab="notes">Notes</button>
+        </div>
+      </div>
+
+      <!-- MODULES -->
+      <div id="tab-modules" class="tab active">
+        <p class="muted">Tap a module to learn. Mark items as done to track progress.</p>
+        <div id="modulesRoot"></div>
+      </div>
+
+      <!-- FLASHCARDS -->
+      <div id="tab-flashcards" class="tab">
+        <div class="row">
+          <p class="muted">Pick a domain, then swipe through key concepts (tap card to flip).</p>
+          <select id="flashDomain" class="input select"></select>
+        </div>
+
+        <div class="flashWrap">
+          <button class="btn ghost" id="prevCard">◀</button>
+
+          <div class="flashCard" id="flashCard" role="button" tabindex="0" aria-label="Flashcard (tap to flip)">
+            <div class="flashInner" id="flashInner">
+              <div class="flashFace flashFront">
+                <div class="kicker">Question</div>
+                <div class="flashText" id="flashQ"></div>
+              </div>
+              <div class="flashFace flashBack">
+                <div class="kicker">Answer</div>
+                <div class="flashText" id="flashA"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="btn ghost" id="nextCard">▶</button>
+        </div>
+
+        <div class="row">
+          <span class="pill" id="cardCounter">0 / 0</span>
+          <button class="btn" id="shuffleCards">Shuffle</button>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <div id="tab-quiz" class="tab">
+        <div class="grid2">
+          <div class="box">
+            <h3>Quiz settings</h3>
+            <label class="lbl">Domain</label>
+            <select id="quizDomain" class="input select"></select>
+
+            <label class="lbl">Number of questions</label>
+            <select id="quizCount" class="input select">
+              <option>5</option>
+              <option selected>10</option>
+              <option>15</option>
+              <option>20</option>
+            </select>
+
+            <label class="lbl">Mode</label>
+            <select id="quizMode" class="input select">
+              <option value="mcq" selected>Multiple choice</option>
+              <option value="tf">True / False</option>
+              <option value="mixed">Mixed</option>
+            </select>
+
+            <button class="btn" id="startQuiz">Start quiz</button>
+          </div>
+
+          <div class="box">
+            <h3>Score</h3>
+            <div class="score">
+              <div class="scoreNum" id="scoreNum">—</div>
+              <div class="muted" id="scoreHint">Finish a quiz to see results.</div>
+            </div>
+            <div class="note">
+              Tip: If you miss a question, open the related module and mark the topic for review.
+            </div>
+          </div>
+        </div>
+
+        <div id="quizArea" class="quizArea" hidden></div>
+      </div>
+
+      <!-- NOTES -->
+      <div id="tab-notes" class="tab">
+        <p class="muted">Your notes are saved on your device (offline).</p>
+        <textarea id="notesBox" class="textarea" placeholder="Write your study notes here..."></textarea>
+        <div class="row">
+          <button class="btn" id="saveNotes">Save notes</button>
+          <span class="muted" id="notesStatus"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Good luck with your preparation!</h2>
+      <p class="muted">
+        By the end of your Cybersecurity Analyst learning path, you should be able to:
+        describe security/compliance/identity concepts, Azure AD (Microsoft Entra) capabilities, Microsoft Security solutions,
+        and Microsoft compliance solutions.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span class="muted">Offline-ready • Progress saved on device • v1</span>
+    </footer>
+  </main>
+
+  <script src="./app.js?v=1"></script>
+</body>
+</html>
